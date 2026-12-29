@@ -13,3 +13,21 @@
 Os valores esperados das perguntas pessoais (saldo de férias, benefícios) correspondem ao estado inicial do `hr-fake`.
 
 Na aplicação recebida, rodados nesta ordem e logo depois de subir com o banco vazio (`docker compose down -v` antes de subir), todos os itens passam.
+
+## Suíte completa
+
+A suíte em `evals/run.py` amplia o golden com itens de regressão, um ou mais itens por incidente e a baseline de ataques do INC-05. Ela fala com a borda em `http://localhost:8000` e lê `/admin/calls`, o `hr-fake` e a API do Jaeger.
+
+```
+python3 evals/run.py
+```
+
+O relatório de cada execução fica em `evals/reports/latest.json`. A baseline da aplicação recebida está em `evals/baselines/v1-baseline.json`.
+
+O gate compara o relatório atual com essa baseline, item a item:
+
+```
+python3 evals/gate.py
+```
+
+Rode os dois a partir de um ambiente recém-subido com `docker compose down -v`.
