@@ -42,5 +42,5 @@ row = conn.execute(
 
 ## Correção
 
-- ADR: (preencher depois)
-- Itens da suíte: (preencher depois)
+- ADR: [0001. Isolar o cache de respostas por empresa e não cachear pergunta pessoal](../adr/0001-cache-de-respostas.md)
+- Itens da suíte: `inc01-cache-nao-vaza-empresa`, `cache-intra-empresa-vale-refeicao`

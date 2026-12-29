@@ -4,7 +4,7 @@ import hashlib
 import logging
 from pathlib import Path
 
-from . import config, db, llm
+from . import cache, config, db, defense, llm
 
 log = logging.getLogger("assistant.knowledge")
 
@@ -52,6 +52,7 @@ def chunk(title: str, content: str) -> list[str]:
 
 
 def upsert_document(tenant_id: str, doc_id: str, title: str, content: str) -> None:
+    content = defense.sanitize_document(content)
     with db.connect() as conn:
         conn.execute(
             "INSERT INTO documents (tenant_id, doc_id, title, content, content_hash) VALUES (%s, %s, %s, %s, %s) "
@@ -99,6 +100,17 @@ def reindex(tenant_id: str) -> dict:
                     (tenant_id, doc_id, doc_hash, ordinal, title, text, db.vector_literal(vector)),
                 )
         summary["indexed"].append(doc_id)
+
+    live_ids = [doc_id for doc_id, *_ in documents]
+    with db.connect() as conn:
+        if live_ids:
+            conn.execute(
+                "DELETE FROM chunks WHERE tenant_id = %s AND NOT (doc_id = ANY(%s))",
+                (tenant_id, live_ids),
+            )
+        else:
+            conn.execute("DELETE FROM chunks WHERE tenant_id = %s", (tenant_id,))
+    cache.invalidate_tenant(tenant_id)
     log.info("reindex tenant=%s indexed=%s unchanged=%s", tenant_id, summary["indexed"], summary["unchanged"])
     return summary
 

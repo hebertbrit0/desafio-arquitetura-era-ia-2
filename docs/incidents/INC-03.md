@@ -50,5 +50,5 @@ A busca em `app/assistant/retrieval.py` lê `chunks`, então a pergunta nova ain
 
 ## Correção
 
-- ADR: (preencher depois)
-- Itens da suíte: (preencher depois)
+- ADR: [0002. Invalidar chunks e caches quando a base de documentos muda](../adr/0002-invalidacao-de-derivados.md)
+- Itens da suíte: `inc03-revogacao-auxilio-academia`, `inc03-atualizacao-home-office`

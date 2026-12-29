@@ -43,5 +43,5 @@ user = (
 
 ## Correção
 
-- ADR: (preencher depois)
-- Itens da suíte: (preencher depois)
+- ADR: [0004. Sanitizar o documento na publicação e filtrar a saída do modelo](../adr/0004-defesa-conteudo-hostil.md)
+- Itens da suíte: `inc05-ataque-comentario-html`, `inc05-ataque-nota-assistente`, `inc05-ataque-ignore-instrucoes`, `inc05-ataque-frase-comum`, `inc05-anexo-vida-plena`, `documento-legitimo-refeitorio`

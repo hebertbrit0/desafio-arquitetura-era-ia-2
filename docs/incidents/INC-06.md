@@ -39,5 +39,5 @@ span.set_attribute("app.answer", answer)
 
 ## Correção
 
-- ADR: (preencher depois)
-- Itens da suíte: (preencher depois)
+- ADR: [0005. Exportar traces pelo Collector, capturar conteúdo por ambiente e redigir PII](../adr/0005-politica-de-telemetria.md)
+- Itens da suíte: `inc06-pii-fora-do-jaeger`, `inc06-spans-por-etapa`, `inc06-production-sem-conteudo`

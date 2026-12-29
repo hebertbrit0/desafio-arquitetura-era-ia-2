@@ -32,5 +32,5 @@ Cada chamada começa com um timestamp diferente, então o prefixo comum fica aba
 
 ## Correção
 
-- ADR: (preencher depois)
-- Itens da suíte: (preencher depois)
+- ADR: [0003. Manter o prefixo do system prompt estável para o cache do provider](../adr/0003-prefixo-do-prompt.md)
+- Itens da suíte: `inc04-prompt-cache-prefixo`
