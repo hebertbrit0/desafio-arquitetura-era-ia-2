@@ -88,8 +88,8 @@ O relatório da suíte é um JSON com `summary` e `items[]`, cada item com `id`,
 
 O workflow `.github/workflows/gate.yml` sobe o compose e executa `python3 evals/gate.py` em push e pull request.
 
-- Execução aprovada na `main`: (preencher depois do CI)
-- Execução reprovada com uma correção desfeita: (preencher depois do CI)
+- Execução aprovada na `main`: https://github.com/hebertbrit0/desafio-arquitetura-era-ia-2/actions/runs/52577621023
+- Execução reprovada com a correção do INC-01 desfeita: https://github.com/hebertbrit0/desafio-arquitetura-era-ia-2/actions/runs/52577959777
 
 ## Mapa de decisões
 
